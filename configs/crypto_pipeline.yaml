@@ -1,0 +1,27 @@
+dag:
+  dag_id: crypto_batch_pipeline
+  schedule: "@daily"
+  start_date: "2025-01-01"
+  email:
+    - alerts@datateam.com
+    - kumarjhag29@gmail.com
+  email_on_failure: true
+
+project:
+  project_id: project-4ba2a1ea-7e76-4575-bbc
+
+gcs:
+  raw_bucket: crypto-raw-datalake-dev
+
+bigquery:
+  raw_dataset: crypto_raw
+  raw_table: crypto_json
+  analytics_dataset: crypto_analytics
+
+api:
+  url: https://api.coingecko.com/api/v3/coins/markets
+  params:
+    vs_currency: usd
+    order: market_cap_desc
+    per_page: 50
+    page: 1

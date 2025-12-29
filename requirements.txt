@@ -1,0 +1,6 @@
+apache-airflow==2.7.3
+apache-airflow-providers-google
+google-cloud-storage
+google-cloud-bigquery
+requests
+pyyaml
